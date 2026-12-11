@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 22.14.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          cache: npm
+
+      - name: Verify tag matches solution version
+        shell: bash
+        run: |
+          SOLUTION_VERSION=$(node -p "require('./config/package-solution.json').solution.version")
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            TAG_NAME="${GITHUB_REF#refs/tags/}"
+            TAG_VERSION="${TAG_NAME#v}"
+            if [[ "$TAG_VERSION" != "$SOLUTION_VERSION" ]]; then
+              echo "Tag version ($TAG_VERSION) does not match solution.version ($SOLUTION_VERSION)"
+              exit 1
+            fi
+          else
+            echo "workflow_dispatch build; solution.version is $SOLUTION_VERSION"
+          fi
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Production build
+        run: npm run build
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: advanced-page-properties-sppkg
+          path: sharepoint/solution/advanced-page-properties.sppkg
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: sharepoint/solution/advanced-page-properties.sppkg
+          generate_release_notes: true

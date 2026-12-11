@@ -77,7 +77,7 @@ const AdvancedPageProperties: React.FunctionComponent<IAdvancedPagePropertiesPro
    * @description Gets the actual values for any selected properties, along with critical field metadata and ultimately re-sets the pagePropValues state
    */
   async function refreshProperties () {
-    var newSetOfValues: PagePropertyWithConfig[] = [];
+    const newSetOfValues: PagePropertyWithConfig[] = [];
     const listId = getPageListId(props.context);
 
     if (props.propertyConfigurations !== undefined && props.propertyConfigurations !== null && props.propertyConfigurations.length > 0) {
@@ -87,7 +87,7 @@ const AdvancedPageProperties: React.FunctionComponent<IAdvancedPagePropertiesPro
       const fieldNames = props.propertyConfigurations.map(config => config.fieldName);
 
       // Get the value(s) for the field from the list item itself
-      var allValues: any = {};
+      let allValues: any = {};
       const listItemId = getPageListItemId(props.context);
       if (listId && hasPageListItem(props.context) && listItemId !== undefined) {
         allValues = await props.sp.web.lists.getById(listId).items.getById(listItemId).select(...fieldNames)();
@@ -105,7 +105,7 @@ const AdvancedPageProperties: React.FunctionComponent<IAdvancedPagePropertiesPro
           : await props.sp.web.lists.getByTitle("Site Pages").fields.getByInternalNameOrTitle(prop)();
 
         // Establish the values array
-        var values: any[] = [];
+        let values: any[] = [];
         if (allValues.hasOwnProperty(prop)) {
           switch (field.TypeAsString) {
             case "TaxonomyFieldTypeMulti":
@@ -155,7 +155,7 @@ const AdvancedPageProperties: React.FunctionComponent<IAdvancedPagePropertiesPro
    * @description Effects to fire whenever the properties change
    */
   useEffect(() => {
-    refreshProperties();
+    void refreshProperties();
 
     return () => {
       // No cleanup at this moment
@@ -192,7 +192,7 @@ const AdvancedPageProperties: React.FunctionComponent<IAdvancedPagePropertiesPro
     const isCapsule = prop.config.displayMode === DisplayMode.Capsule;
     const textStyleClass = GetTextStyleClass(prop.config.textStyle);
 
-    var retVal = _.map(prop.values, (val, index) => {
+    const retVal = _.map(prop.values, (val, index) => {
       if (val !== null) {
         // Render based on field type
         let content: JSX.Element;
@@ -340,7 +340,7 @@ const AdvancedPageProperties: React.FunctionComponent<IAdvancedPagePropertiesPro
    */
   const RenderPageProperties = () => {
     if (pagePropValues !== undefined && pagePropValues !== null && pagePropValues.length > 0) {
-      var retVal = _.map(pagePropValues, (prop) => {
+      const retVal = _.map(pagePropValues, (prop) => {
         const showLabel = !prop.config.hideLabel;
         return (
             <>

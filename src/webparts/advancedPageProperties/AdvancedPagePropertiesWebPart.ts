@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as ReactDom from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 import { Version } from '@microsoft/sp-core-library';
 import {
   IPropertyPaneConfiguration, IPropertyPaneDropdownOption, IPropertyPaneField, PropertyPaneButton, PropertyPaneButtonType, PropertyPaneDropdown, PropertyPaneHorizontalRule, PropertyPaneTextField,
@@ -38,6 +38,7 @@ export default class AdvancedPagePropertiesWebPart extends BaseClientSideWebPart
   private fieldTypeMap: Map<string, string> = new Map(); // Maps field internal name to TypeAsString
   private _themeProvider!: ThemeProvider;
   private _themeVariant: IReadonlyTheme | undefined;
+  private _reactRoot: Root | undefined;
 
   private _handleThemeChangedEvent(args: ThemeChangedEventArgs): void {
     this._themeVariant = args.theme;
@@ -96,7 +97,10 @@ export default class AdvancedPagePropertiesWebPart extends BaseClientSideWebPart
       }
     );
 
-    ReactDom.render(element, this.domElement);
+    if (!this._reactRoot) {
+      this._reactRoot = createRoot(this.domElement);
+    }
+    this._reactRoot.render(element);
   }
 
   private async getPageProperties(): Promise<void> {
@@ -127,7 +131,10 @@ export default class AdvancedPagePropertiesWebPart extends BaseClientSideWebPart
   }
 
   protected onDispose(): void {
-    ReactDom.unmountComponentAtNode(this.domElement);
+    if (this._reactRoot) {
+      this._reactRoot.unmount();
+      this._reactRoot = undefined;
+    }
   }
 
   protected get dataVersion(): Version {
@@ -162,7 +169,7 @@ export default class AdvancedPagePropertiesWebPart extends BaseClientSideWebPart
   protected onDeleteButtonClick (value: any) {
     Log.Write(value.toString());
     if (this.properties.propertyConfigurations && this.properties.propertyConfigurations.length > value) {
-      var removed = this.properties.propertyConfigurations.splice(value, 1);
+      const removed = this.properties.propertyConfigurations.splice(value, 1);
       Log.Write(`${removed[0].fieldName} removed.`);
       this.context.propertyPane.refresh();
     }
@@ -225,7 +232,7 @@ export default class AdvancedPagePropertiesWebPart extends BaseClientSideWebPart
     Log.Write(`getPropertyPaneConfiguration`);
 
     // Initialize with the Title entry
-    var propDrops: IPropertyPaneField<any>[] = [];
+    const propDrops: IPropertyPaneField<any>[] = [];
     propDrops.push(PropertyPaneTextField('title', {
       label: strings.TitleFieldLabel
     }));

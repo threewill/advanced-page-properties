@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as ReactDom from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 import { Version } from '@microsoft/sp-core-library';
 import {
   IPropertyPaneConfiguration, IPropertyPaneDropdownOption, IPropertyPaneField, PropertyPaneButton, PropertyPaneButtonType, PropertyPaneDropdown, PropertyPaneHorizontalRule, PropertyPaneSlider, PropertyPaneTextField, PropertyPaneToggle
@@ -38,6 +38,7 @@ export default class UrlPagePropertiesWebPart extends BaseClientSideWebPart<IUrl
   private availableUrlProperties: IPropertyPaneDropdownOption[] = [];
   private _themeProvider!: ThemeProvider;
   private _themeVariant: IReadonlyTheme | undefined;
+  private _reactRoot: Root | undefined;
 
   private _handleThemeChangedEvent(args: ThemeChangedEventArgs): void {
     this._themeVariant = args.theme;
@@ -74,7 +75,10 @@ export default class UrlPagePropertiesWebPart extends BaseClientSideWebPart<IUrl
       }
     );
 
-    ReactDom.render(element, this.domElement);
+    if (!this._reactRoot) {
+      this._reactRoot = createRoot(this.domElement);
+    }
+    this._reactRoot.render(element);
   }
 
   private async getUrlProperties(): Promise<void> {
@@ -101,7 +105,10 @@ export default class UrlPagePropertiesWebPart extends BaseClientSideWebPart<IUrl
   }
 
   protected onDispose(): void {
-    ReactDom.unmountComponentAtNode(this.domElement);
+    if (this._reactRoot) {
+      this._reactRoot.unmount();
+      this._reactRoot = undefined;
+    }
   }
 
   protected get dataVersion(): Version {
@@ -116,7 +123,7 @@ export default class UrlPagePropertiesWebPart extends BaseClientSideWebPart<IUrl
       const selectedFieldName = this.availableUrlProperties[0].key.toString();
 
       // Get the field's default description to seed the display name
-      this.getFieldDescription(selectedFieldName).then((description) => {
+      void this.getFieldDescription(selectedFieldName).then((description) => {
         this.properties.urlProperties.push({
           fieldName: selectedFieldName,
           displayName: description || selectedFieldName,
@@ -147,7 +154,7 @@ export default class UrlPagePropertiesWebPart extends BaseClientSideWebPart<IUrl
   protected onDeleteButtonClick(value: any) {
     Log.Write(value.toString());
     if (this.properties.urlProperties && this.properties.urlProperties.length > value) {
-      var removed = this.properties.urlProperties.splice(value, 1);
+      const removed = this.properties.urlProperties.splice(value, 1);
       Log.Write(`${removed[0].fieldName} removed.`);
       this.context.propertyPane.refresh();
     }
@@ -164,7 +171,7 @@ export default class UrlPagePropertiesWebPart extends BaseClientSideWebPart<IUrl
       if (this.properties.urlProperties[index]) {
         this.properties.urlProperties[index].fieldName = newValue;
         // Update display name when field changes
-        this.getFieldDescription(newValue).then((description) => {
+        void this.getFieldDescription(newValue).then((description) => {
           if (this.properties.urlProperties[index]) {
             this.properties.urlProperties[index].displayName = description || newValue;
             this.context.propertyPane.refresh();
@@ -198,7 +205,7 @@ export default class UrlPagePropertiesWebPart extends BaseClientSideWebPart<IUrl
   protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
     Log.Write(`getPropertyPaneConfiguration`);
 
-    var propDrops: IPropertyPaneField<any>[] = [];
+    const propDrops: IPropertyPaneField<any>[] = [];
 
     // Title
     propDrops.push(PropertyPaneTextField('title', {

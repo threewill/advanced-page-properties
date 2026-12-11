@@ -74,7 +74,7 @@ const UrlPageProperties: React.FunctionComponent<IUrlPagePropertiesProps> = prop
    * @description Gets the actual URL values for configured properties
    */
   async function refreshUrlProperties() {
-    var newSetOfValues: UrlPropertyValue[] = [];
+    const newSetOfValues: UrlPropertyValue[] = [];
     const listId = getPageListId(props.context);
 
     if (props.urlProperties !== undefined && props.urlProperties !== null && props.urlProperties.length > 0) {
@@ -84,7 +84,7 @@ const UrlPageProperties: React.FunctionComponent<IUrlPagePropertiesProps> = prop
       const fieldNames = props.urlProperties.map(config => config.fieldName);
 
       // Get the value(s) for the field from the list item itself
-      var allValues: any = {};
+      let allValues: any = {};
       const listItemId = getPageListItemId(props.context);
       if (listId && hasPageListItem(props.context) && listItemId !== undefined) {
         allValues = await props.sp.web.lists.getById(listId).items.getById(listItemId).select(...fieldNames)();
@@ -121,7 +121,7 @@ const UrlPageProperties: React.FunctionComponent<IUrlPagePropertiesProps> = prop
    * @description Effects to fire whenever the properties change
    */
   useEffect(() => {
-    refreshUrlProperties();
+    void refreshUrlProperties();
 
     return () => {
       // No cleanup at this moment
