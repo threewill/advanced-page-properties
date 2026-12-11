@@ -5,8 +5,8 @@ Publishable Now / Next / Later view. Full IDs, drivers, and parked items: [`BACK
 ## Now
 
 - Finish **cloud-prep docs** (this work): agent context, decision log, vendored standards, Shelf-Details, features, backlog, PR and regression stubs.
-- Keep **TD-01** as a flagged CI minutes-budget gap. Do not change `.github/workflows/ci.yml` until a dedicated PR. Expected billed minutes today: **~2 per run**; a feature-branch push + PR + merge can bill **4–6 minutes** for the same work.
-- Remaining **PUBLIC_RELEASE leftovers** that are GitHub settings/artifacts: repository description and topics; optional `.sppkg` on the `v1.1.0.0` release. Stale SECURITY / CONTRIBUTING / README text is fixed in the docs PR.
+- **TD-01** addressed in v1.2.0.0 (PR-only CI, path filters, concurrency, draft skip). Tag **`v1.2.0.0`** after merge to publish `.sppkg` via `release.yml`.
+- Remaining **PUBLIC_RELEASE leftovers** that are GitHub settings/artifacts: repository description and topics. Older releases may lack `.sppkg` assets until tagged.
 
 ## Next
 

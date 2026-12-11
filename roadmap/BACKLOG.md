@@ -9,7 +9,6 @@ Publishable Now/Next/Later view: [`ROADMAP.md`](ROADMAP.md).
 | ID | Type | Area | Driver | Item | Source | Date |
 | --- | --- | --- | --- | --- | --- | --- |
 | TD-00 | Tech debt | Docs / agents | Cloud agents | Land cloud-prep docs (this PR): AGENTS.md, harvest, decision log, vendored standards, Shelf-Details, features, roadmap, PR/regression/env stubs. | Mike Homol, cloud-prep | 2026-11-17 |
-| TD-01 | Tech debt | CI | Minutes budget | `.github/workflows/ci.yml` does not meet the CI minutes-budget standard. **Do not change it in a docs PR.** Fixes: (1) `paths-ignore` for `docs/**`, `*.md`, `**/*.md`, `roadmap/**`; (2) `concurrency` + `cancel-in-progress`; (3) PR-only product build (no duplicate `push` + `pull_request` of the same work); (4) `timeout-minutes` on the job; (5) skip drafts and include `ready_for_review`. Historical successful runs billed **~2 minutes each** (91–109s, rounded up). A path-filtered PR-only build would be ~2 min per docs-skipped feature PR instead of **4–6 min** when feature-branch push + PR + merge push all fire. This docs PR will still run the full SPFx production build. | Harvest vs `docs/ci-minutes-budget.md`; workflow last changed 2026-07-06 | 2026-11-17 |
 | TD-03 | Tech debt | GitHub settings | PUBLIC_RELEASE leftovers | Repo **description** and **topics** are still empty (`docs/PUBLIC_RELEASE.md` has suggested text). The `v1.1.0.0` GitHub Release has **no `.sppkg` asset** (optional on the checklist; package is gitignored). Repo settings — not a code change. | `docs/PUBLIC_RELEASE.md`; GitHub API 2026-11-17 | 2026-11-17 |
 
 ## Next
@@ -30,6 +29,12 @@ Publishable Now/Next/Later view: [`ROADMAP.md`](ROADMAP.md).
 | TD-07 | Tech debt | Process | Standards sync | Add this repo to the Monday standards sync (Shelf product, not a CSM repo, so it is not in that check today). | Mike Homol, cloud-prep | 2026-11-17 |
 | UX-01 | UX | URL Page Properties | Operators | Recurring: URL web part missing on sites that installed the app before v1.0.5. Already documented in `docs/DEPLOYMENT_VALIDATION.md`. | 2026-07-06 tenant test | 2026-07-06 |
 | FEAT-03 | Feature | Advanced Page Properties | Capsules | Optional non-linking capsules (deferred; capsule is linked, text is not). Revisit only if editors ask. | Chat 2025-12-16 12:59 PM EST | 2025-12-16 |
+
+## Done (recent)
+
+| ID | Type | Area | Driver | Item | Source | Date |
+| --- | --- | --- | --- | --- | --- | --- |
+| TD-01 | Tech debt | CI | Minutes budget | `ci.yml` brought into minutes-budget compliance; added tag-only `release.yml` for `.sppkg` (v1.2.0.0 / SPFx 1.24.2 PR). | `docs/plans/spfx-upgrade.md` | 2026-12-11 |
 
 ## Proposed
 

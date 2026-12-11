@@ -13,7 +13,7 @@ Starter cases live in [`test-cases/`](test-cases/). After a feature change, add 
 | Docs-only / no `src/` change | Nothing required beyond stating `No regression impact`. |
 | Field rendering or property pane | Field-type cases + capsule links + theme. |
 | URL web part | Tiles vs embed + theme. |
-| Toolchain, GUIDs, package version, PnP helpers | Package/deploy validation + in-place upgrade. |
+| Toolchain, GUIDs, package version, PnP helpers | Package/deploy validation + in-place upgrade (e.g. SPFx 1.24.2 / React 18: TC-05, TC-06, property pane icon picker on URL web part). |
 
 ## Case index
 

@@ -57,7 +57,7 @@ Or open: `https://{site}/_api/web/GetClientSideWebParts` and search for `a7f3c8d
 
 ### Catalog deployment reminder
 
-After uploading a new `.sppkg`, confirm in the tenant App Catalog that the package shows version **1.1.0.0** and is **Deployed**. Tenant-wide deployment ("Enable this app and add it to all sites") makes web parts visible without per-site install; per-site installs require the reinstall or feature activation steps above when new features are added.
+After uploading a new `.sppkg`, confirm in the tenant App Catalog that the package shows version **1.2.0.0** and is **Deployed**. Tenant-wide deployment ("Enable this app and add it to all sites") makes web parts visible without per-site install; per-site installs require the reinstall or feature activation steps above when new features are added.
 
 ## Preserved identifiers (do not change between releases)
 

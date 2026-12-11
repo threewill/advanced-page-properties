@@ -3,7 +3,7 @@
 MIT-licensed [SharePoint Framework](https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview) solution by [ThreeWill](https://threewill.com). Display modern page metadata with enhanced field formatting, capsule search links, and a dedicated URL tile/embed web part.
 
 [![CI](https://github.com/threewill/advanced-page-properties/actions/workflows/ci.yml/badge.svg)](https://github.com/threewill/advanced-page-properties/actions/workflows/ci.yml)
-![SPFx](https://img.shields.io/badge/spfx-1.23-green.svg)
+![SPFx](https://img.shields.io/badge/spfx-1.24-green.svg)
 ![Node](https://img.shields.io/badge/node-22.x-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
@@ -40,7 +40,7 @@ A specialized web part for displaying URL page properties as interactive tiles o
 
 ## Used SharePoint Framework Version
 
-[SharePoint Framework 1.23](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/compatibility)
+[SharePoint Framework 1.24](https://learn.microsoft.com/sharepoint/dev/spfx/compatibility)
 
 ## Applies to
 
@@ -51,8 +51,8 @@ A specialized web part for displaying URL page properties as interactive tiles o
 
 ## Prerequisites
 
-- Node.js **22.14+** (see `.nvmrc`; also supports Node 18.17.x)
-- SharePoint Framework **1.23.x** with Heft toolchain
+- Node.js **22.14+** (see `.nvmrc`; `engines` also supports Node 24.x and 26.x)
+- SharePoint Framework **1.24.x** with Heft toolchain (React 18)
 - Access to a SharePoint Online tenant or Microsoft 365 developer tenant
 - App Catalog configured in your tenant (for deployment)
 
@@ -73,6 +73,7 @@ Version|Date|Comments
 1.0.5|Jan 8, 2026|Display modes and text styles; Note fields; URL Page Properties web part (tiles); Boolean field formats
 1.0.5.3|May 24, 2026|URL Page Properties: embedded iframe display mode with configurable height and minimal chrome
 1.1.0.0|July 2026|SPFx 1.23 / Heft migration; PnPjs v4; Node 22; page list resolved via page context
+1.2.0.0|Dec 2026|SPFx 1.24.2 / React 18.3.1; CI minutes budget; GitHub Release workflow for `.sppkg`
 
 ## Disclaimer
 

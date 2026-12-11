@@ -11,13 +11,13 @@ Advanced Page Properties is a MIT-licensed SharePoint Framework solution by Thre
 - **Advanced Page Properties** — a theme-aware replacement for the out-of-the-box Page Properties web part, with capsule or text display, configurable search links, and broader field-type support (taxonomy, hyperlink, image, currency, dates, multi-choice, Note, Boolean, and others). Fields with `TypeAsString === "User"` are excluded from selection. `UserMulti` is **not** explicitly excluded.
 - **URL Page Properties** — a second web part, first committed 2025-12-18, that maps only URL fields and shows them as Quick Links-style tiles or, as of v1.0.5.3 (2026-05-24; designed in chats 2026-03-04), as embedded iframes (for example a document library folder).
 
-Authors and intranet editors use it on modern Site Pages after the `.sppkg` is deployed to a tenant App Catalog and the app is added to the site. It is a generic, reusable product, not a single-client custom app. The current version is **1.1.0.0** (2026-07-06): SPFx 1.23.2 with the Heft toolchain, PnPjs v4, and Node 22.
+Authors and intranet editors use it on modern Site Pages after the `.sppkg` is deployed to a tenant App Catalog and the app is added to the site. It is a generic, reusable product, not a single-client custom app. The current version is **1.2.0.0** (2026-12-11): SPFx 1.24.2, React 18.3.1, Heft 1.3.2, PnPjs v4, Node 22+.
 
 Sources: README on `main`; code under `src/`; "Solution review and explanation" 2025-12-16; "SPFx Upgrade and OSS" plan and chat 2026-07-05–06.
 
 ## 2. Architecture and stack
 
-- **Platform:** SharePoint Online, SPFx 1.23.2, Heft (`@rushstack/heft` 1.2.17, `@microsoft/spfx-web-build-rig` 1.23.2), TypeScript ~5.8, React 17.0.1, Fluent UI 8 (`@fluentui/react` 8.106.4). Node `>=18.17.1 <19 || >=22.14.0 <23` (`.nvmrc` is `22`). `.npmrc` sets `legacy-peer-deps=true`.
+- **Platform:** SharePoint Online, SPFx 1.24.2, Heft (`@rushstack/heft` 1.3.2, `@microsoft/spfx-web-build-rig` 1.24.2), TypeScript ~5.8, React 18.3.1 (`createRoot` in both web parts), Fluent UI 8 (`@fluentui/react` 8.106.4). Node `>=22.14.0 <23 || >=24.0.0 <25 || >=26.0.0 <27` (`.nvmrc` is `22`). `.npmrc` sets `legacy-peer-deps=true`.
 - **Data access:** PnPjs v4 (`@pnp/sp` 4.20.0) through a shared `getSP(context)` helper in `src/common/pnpjsConfig.ts` (`spfi().using(SPFx(context))`). Page list id and list item id come from `context.pageContext.list` / `listItem` (`src/common/pageContextHelpers.ts`). **Correction:** if list id is missing, Advanced Page Properties field-info fetch still falls back to `lists.getByTitle("Site Pages")` in `AdvancedPageProperties.tsx`. Taxonomy term labels use a REST helper in `src/common/taxonomyHelpers.ts` (`_api/v2.1/termStore/terms/{guid}`) rather than `@pnp/sp-taxonomy`.
 - **Web parts:** two separate bundles in `config/config.json`, two Web-scoped features (documented in `docs/DEPLOYMENT_VALIDATION.md`; `config/package-solution.json` does not enumerate a `features` array — SPFx emits them from the web part manifests). GUIDs that must not change:
   - Solution: `daae06a2-8599-445c-93c0-3bd739305f56`
