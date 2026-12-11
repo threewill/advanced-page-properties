@@ -9,6 +9,6 @@ Cursor plans recovered from the product owner's laptop (harvest 2026-11-17). All
 | [embedded_url_doc_library_b89198ff.plan.md](embedded_url_doc_library_b89198ff.plan.md) | 2026-03-04 | Embedded URL Doc Library | Option A shipped as v1.0.5.3 (2026-05-24). Third web part is parked. |
 | [spfx_upgrade_and_oss_61fd6814.plan.md](spfx_upgrade_and_oss_61fd6814.plan.md) | 2026-07-05 | SPFx Upgrade and OSS | Shipped as v1.1.0.0 (2026-07-06). |
 
-| [spfx-upgrade.md](spfx-upgrade.md) | 2026-12-11 | SPFx 1.24.2 upgrade | **Awaiting approval** — plan-only PR; no implementation until merged. |
+| [spfx-upgrade.md](spfx-upgrade.md) | 2026-12-11 | SPFx 1.24.2 upgrade | Shipped as v1.2.0.0 (2026-12-11). |
 
 New work: follow plan-mode-first. Cloud agents put new plans in this folder and open a PR before implementation (except bug fixes).

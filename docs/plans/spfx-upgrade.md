@@ -1,7 +1,8 @@
 # SPFx 1.24.2 upgrade plan
 
-**Status:** Awaiting approval (plan-only PR — no toolchain or `src/` changes until Mike Homol approves and merges this document.)  
+**Status:** **Implemented** (2026-12-11) — toolchain, React 18 roots, v1.2.0.0, CI minutes budget, and `release.yml` shipped in the SPFx 1.24.2 implementation PR.  
 **Authoring date:** 2026-12-11 (UTC)  
+**Implementation:** `@pnp/sp` left at **4.20.0** (plan allowed optional bump). `@pnp/spfx-property-controls` **3.23.0** retained with `legacy-peer-deps=true`; tenant icon-picker smoke test still required. `eslint.config.js` switched to SPFx 1.24 **flat** React profile with `docs/**` ignored; lint errors (`no-var`, `no-floating-promises`) fixed in `src/`.  
 **Upgrade path:** SPFx **1.23.2** → **1.24.2** (GA; maintenance release 2026-11-20)  
 **Primary references:** [SPFx 1.24.2 release notes](https://learn.microsoft.com/sharepoint/dev/spfx/release-1.24.2), [Upgrade to React 18 in SPFx 1.24](https://learn.microsoft.com/sharepoint/dev/spfx/react-18-upgrade), [SPFx compatibility reference](https://learn.microsoft.com/sharepoint/dev/spfx/compatibility)
 
@@ -13,8 +14,8 @@
 | --- | --- |
 | Move the solution to SPFx **1.24.2** and React **18.3.1** on the existing Heft rig | Fluent UI v8 → v9 migration |
 | Preserve **solution**, **feature**, and **web part** GUIDs for in-place App Catalog upgrades | New web parts, field types, or property-pane behavior changes |
-| Bump shipped package version (recommend **1.2.0.0**) and refresh agent/docs stack tables | CI minutes-budget rewrite (separate PR; see [TD-01](../decisions/DECISION-LOG.md)) unless bundled intentionally |
-| Add a **tag-only** GitHub Release workflow publishing `.sppkg` | Automated React unit tests (still none; [TD-02](../decisions/DECISION-LOG.md)) |
+| Bump shipped package version (recommend **1.2.0.0**) and refresh agent/docs stack tables | Automated React unit tests (still none; [TD-02](../decisions/DECISION-LOG.md)) |
+| CI minutes-budget compliance and **tag-only** GitHub Release workflow publishing `.sppkg` | Fluent UI v8 → v9 migration |
 
 ---
 
@@ -338,6 +339,6 @@ flowchart LR
 
 ## Approval
 
-- [ ] Mike Homol — plan reviewed and approved  
-- [ ] Implementation PR opened (separate from this docs PR)  
-- [ ] Tenant validation recorded (regression run or TC references)
+- [x] Mike Homol — plan reviewed and approved  
+- [x] Implementation PR opened (separate from this docs PR)  
+- [ ] Tenant validation recorded (regression run or TC references) — pending SharePoint Online smoke after merge

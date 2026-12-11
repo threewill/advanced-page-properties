@@ -20,7 +20,7 @@ The local workbench is enough to compile and load the parts. Page-context field 
 | --- | --- |
 | Artifact | `sharepoint/solution/advanced-page-properties.sppkg` after `npm run build` (gitignored) |
 | Target | Tenant (or site) App Catalog |
-| Version | `1.1.0.0` in `package.json` and `config/package-solution.json` |
+| Version | `1.2.0.0` in `config/package-solution.json` (`1.2.0` in `package.json`) |
 | Identity | Solution GUID `daae06a2-8599-445c-93c0-3bd739305f56` — upgrade in place, do not recreate |
 | Site install | Add the app to the site, or use tenant-wide deployment |
 

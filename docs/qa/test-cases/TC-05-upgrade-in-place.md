@@ -9,7 +9,7 @@ A Site Page that **already** had v1.0.5.x (or earlier) web parts configured. Sam
 
 ## Steps
 
-1. Build v1.1.0.0 (`npm run build`).
+1. Build v1.2.0.0 (`npm run build`).
 2. Upload `sharepoint/solution/advanced-page-properties.sppkg` to the App Catalog as an **upgrade** (do not change solution ID).
 3. Open the existing page without re-adding web parts.
 4. Open both property panes.

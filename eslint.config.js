@@ -1,3 +1,8 @@
-require('@microsoft/eslint-config-spfx/lib/profiles/react');
+const spfxReactProfile = require('@microsoft/eslint-config-spfx/lib/flat-profiles/react');
 
-module.exports = [{}];
+module.exports = [
+  {
+    ignores: ['docs/**']
+  },
+  ...spfxReactProfile
+];
